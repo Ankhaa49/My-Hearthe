@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY HEART ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffe1ec,#fff5f8);
+ color:#71334d;
+}
+header{
+ text-align:center;
+ padding:35px 15px;
+ background:#ffb6cf;
+}
+header h1{font-size:38px;margin:0;color:#fff}
+header p{color:#fff;margin-top:10px}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{
+ background:white;padding:22px;border-radius:22px;
+ box-shadow:0 5px 20px #d98da522;
+ margin-bottom:20px;
+}
+h2{text-align:center;color:#e45d91}
+label{display:block;margin:13px 0 6px}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #f2b4cb;
+ border-radius:12px;font-size:16px;
+ background:#fffafd;color:#71334d;
+}
+textarea{min-height:120px;resize:vertical}
+button{
+ border:0;padding:13px 18px;border-radius:12px;
+ background:#ed75a1;color:white;font-size:15px;
+ cursor:pointer;margin-top:12px;
+}
+button:hover{background:#d94e83}
+.secondary{background:#a66c86}
+#preview{
+ white-space:pre-wrap;line-height:1.8;
+ background:#fff5f8;padding:20px;border-radius:15px;
+ min-height:100px;
+}
+footer{text-align:center;padding:25px;color:#bd7291}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MY HEART ❤️</h1>
+<p>Сэтгэлээсээ бичсэн захидал бүр үнэ цэнтэй</p>
+</header>
+
+<main>
+<div class="card">
+<h2>💌 Захидал бичих</h2>
+
+<label>Захидлын төрөл</label>
+<select id="type">
+<option value="❤️ Хайрын захиа">Хайрын захиа</option>
+<option value="🌹 Болзооны урилга">Болзооны урилга</option>
+<option value="🎂 Төрсөн өдрийн мэндчилгээ">Төрсөн өдрийн мэндчилгээ</option>
+<option value="🥺 Уучлалт гуйх захиа">Уучлалт гуйх захиа</option>
+<option value="💗 Найздаа бичих захиа">Найздаа бичих захиа</option>
+<option value="🌸 Талархлын захиа">Талархлын захиа</option>
+<option value="💍 Онцгой захиа">Онцгой захиа</option>
+</select>
+
+<label>Хэнд зориулах вэ?</label>
+<input id="to" placeholder="Жишээ: Хайрт минь">
+
+<label>Хэнээс?</label>
+<input id="from" placeholder="Нэрээ бичээрэй">
+
+<label>Захидлын гарчиг</label>
+<input id="subject" placeholder="Чамдаа зориулав...">
+
+<label>Захидлын агуулга</label>
+<textarea id="message" placeholder="Сэтгэлээ илэрхийлээрэй..."></textarea>
+
+<button onclick="createLetter()">Захидал үүсгэх ❤️</button>
+<button class="secondary" onclick="clearForm()">Арилгах</button>
+</div>
+
+<div class="card">
+<h2>💖 Таны захидал</h2>
+<div id="preview">Таны захидал энд харагдана...</div>
+<button onclick="copyLetter()">📋 Хуулах</button>
+<button onclick="shareLetter()">📤 Хуваалцах</button>
+<button class="secondary" onclick="readLetter()">🔊 Уншуулах</button>
+<button class="secondary" onclick="stopReading()">⏹ Зогсоох</button>
+</div>
+</main>
+
+<footer>
+MY HEART ❤️<br>
+Хайр бол хамгийн гоё мэдрэмж.
+</footer>
+
+<script>
+let letter="";
+
+function createLetter(){
+ const type=document.getElementById("type").value;
+ const to=document.getElementById("to").value;
+ const from=document.getElementById("from").value;
+ const subject=document.getElementById("subject").value;
+ const message=document.getElementById("message").value;
+
+ if(!to || !message){
+  alert("Хүлээн авагч болон захидлын агуулгаа бичээрэй ❤️");
+  return;
+ }
+
+ letter=`${type}
+
+Хэнд: ${to}
+
+${subject}
+
+${message}
+
+Хайртай шүү! ❤️
+
+Хүндэтгэсэн: ${from}`;
+
+ document.getElementById("preview").textContent=letter;
+}
+
+function copyLetter(){
+ if(!letter){alert("Эхлээд захидлаа үүсгээрэй!");return;}
+ navigator.clipboard.writeText(letter)
+ .then(()=>alert("Захидлыг хууллаа! ❤️"))
+ .catch(()=>alert("Хуулах боломжгүй байна."));
+}
+
+async function shareLetter(){
+ if(!letter){alert("Эхлээд захидлаа үүсгээрэй!");return;}
+ if(navigator.share){
+  try{await navigator.share({title:"MY HEART ❤️",text:letter});}
+  catch(e){}
+ }else{copyLetter();}
+}
+
+function readLetter(){
+ if(!letter){alert("Эхлээд захидлаа үүсгээрэй!");return;}
+ speechSynthesis.cancel();
+ let speech=new SpeechSynthesisUtterance(letter);
+ speech.lang="mn-MN";
+ speech.rate=0.9;
+ speechSynthesis.speak(speech);
+}
+
+function stopReading(){
+ speechSynthesis.cancel();
+}
+
+function clearForm(){
+ ["to","from","subject","message"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("preview").textContent=
+ "Таны захидал энд харагдана...";
+ letter="";
+ speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
